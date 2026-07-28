@@ -1,0 +1,1 @@
+- [Yaqzah full-stack setup](yaqzah-setup.md) — API server on PORT=8080, Vite proxy VITE_API_PORT=8080, JWT in httpOnly cookies, bcrypt, multer uploads to /uploads/, drizzle push for schema.

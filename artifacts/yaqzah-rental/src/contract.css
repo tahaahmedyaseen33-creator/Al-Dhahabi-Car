@@ -1,0 +1,543 @@
+/* ════════════════════════════════════════════════════════════
+   مكتب اليقظة — عقد الإيجار  (v3 — new header, stamp system)
+   ════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #d0d0d0;
+  font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+  direction: rtl;
+}
+
+/* ── App wrapper ── */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px 8px 40px;
+  background: #b8b8b8;
+}
+
+/* ── Controls bar ── */
+.controls-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ctrl-btn {
+  background: #2b5282;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 18px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ctrl-btn:hover { background: #1a3a6c; }
+.preview-btn { background: #c0392b; }
+.preview-btn:hover { background: #922b21; }
+
+/* ── A4 scroll wrapper ── */
+.a4-scroll-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+/* ── A4 page ── */
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  background: #ffffff;
+  color: #000000;
+  direction: rtl;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ═══ Contract header (new — uses full-width image) ═══ */
+.contract-header {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.contract-header-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Customer photo overlay (absolute, on top of header's black area — far left) */
+.customer-photo-overlay {
+  position: absolute;
+  left: 1.5%;
+  top: 5%;
+  width: 16%;
+  height: 78%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.customer-photo-overlay img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  object-fit: cover;
+  object-position: center top;
+  background: transparent;
+}
+
+/* ── Title row ── */
+.title-row {
+  display: flex;
+  align-items: center;
+  padding: 1.5mm 2mm;
+  border-bottom: 1px solid #000;
+  flex-shrink: 0;
+  gap: 0;
+}
+
+.date-field-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  justify-content: flex-start;
+}
+
+.date-label {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 9.5px;
+}
+
+.contract-title {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 900;
+  background: #f5c518;
+  border: 1.5px solid #c8a000;
+  padding: 2px 18px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.title-spacer { flex: 1; }
+
+/* ── Contract table ── */
+.contract-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  flex-shrink: 0;
+  border: 0.5px solid #000;
+}
+
+.contract-table td {
+  border: none;
+  border-bottom: 0.5px solid #000;
+  padding: 1.6mm 2mm;
+  vertical-align: middle;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.contract-table tr:last-child td { border-bottom: none; }
+
+/* ── Field component ── */
+.cf { display: flex; align-items: center; width: 100%; gap: 1mm; overflow: hidden; }
+
+.cf-label {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+.cf-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px dotted #000;
+  background: transparent;
+  outline: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  padding: 0 1px;
+  width: 100%;
+  line-height: 1.3;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-select {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  border-bottom: 1px dotted #000;
+  background: transparent;
+  outline: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1.3;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Inside table cells: shrink labels so inputs get more room ── */
+.contract-table .cf-label {
+  font-size: 9px;
+}
+
+.contract-table .cf-input,
+.contract-table .cf-select {
+  font-size: 10px;
+}
+
+.contract-table .cf-date-display {
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+/* ── Date/time wrapper ── */
+.cf-date-wrapper {
+  flex: 1;
+  min-width: 0;
+  min-height: 14px;
+  position: relative;
+  border-bottom: 1px dotted #000;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cf-date-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.cf-date-display {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  color: #000;
+  min-height: 14px;
+  padding: 1px 1px;
+  direction: ltr;
+  unicode-bidi: plaintext;
+  flex: 1;
+  text-align: center;
+}
+
+.cf-date-placeholder { color: transparent; user-select: none; }
+
+/* ── Clauses box ── */
+.clauses-box {
+  flex: 1;
+  margin: 1.5mm 2mm 1.5mm;
+  border: 1.5px solid #1a5fb4;
+  padding: 1.5mm 3mm 1.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.clauses-header {
+  text-align: center;
+  font-size: 8px;
+  font-weight: 900;
+  background: #1a5fb4;
+  color: #fff;
+  padding: 1.5px 0;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.clauses-intro {
+  font-size: 7.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: justify;
+  margin-bottom: 0.5mm;
+  flex-shrink: 0;
+}
+
+.clauses-title-red {
+  font-size: 11px;
+  font-weight: 900;
+  color: #c0392b;
+  text-align: center;
+  margin: 0.8mm 0;
+  flex-shrink: 0;
+}
+
+.clauses-subintro {
+  font-size: 7.5px;
+  font-weight: 700;
+  margin-bottom: 0.3mm;
+  flex-shrink: 0;
+}
+
+.clauses-list {
+  padding-right: 4.5mm;
+  font-size: 7.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  flex: 1;
+  min-height: 0;
+}
+
+.clauses-list li { margin-bottom: 0.9mm; text-align: justify; }
+.red-text { color: #c0392b; font-weight: 700; }
+
+/* ── Note + signature row ── */
+.note-sig-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 3mm;
+  flex-shrink: 0;
+  padding-top: 1.5mm;
+  border-top: 1px solid #1a5fb4;
+}
+
+.note-col { flex: 1; font-size: 6.5px; line-height: 1.6; }
+.note-line { line-height: 1.6; }
+.note-red { color: #c0392b; font-weight: 700; }
+.bold-label { font-weight: 900; }
+
+.sig-col { flex-shrink: 0; width: 62mm; }
+.sig-row { display: flex; gap: 5mm; align-items: flex-end; }
+.sig-block { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1.5mm; }
+
+.sig-dots-line {
+  width: 100%;
+  height: 11mm;
+  border-bottom: 1.5px dotted #1a5fb4;
+}
+
+.sig-stamp-box {
+  width: 17mm;
+  height: 17mm;
+  border: 1.5px solid #1a5fb4;
+  border-radius: 3.5mm;
+}
+
+.sig-title { font-size: 7px; font-weight: 700; color: #1a5fb4; text-align: center; }
+
+/* ═══ Stamp overlay (edit mode) ═══ */
+.contract-stamp-edit {
+  position: absolute;
+  cursor: move;
+  box-sizing: border-box;
+  transform-origin: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.contract-stamp-edit img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  background: transparent;
+}
+
+.stamp-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #D4AF37;
+  border: 1.5px solid #000;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* ═══ Stamp (print mode) ═══ */
+.contract-stamp-print {
+  position: absolute;
+  transform-origin: center;
+  pointer-events: none;
+  box-sizing: border-box;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.contract-stamp-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+/* ════ Print preview page ════ */
+.print-preview-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0;
+  background: #b8b8b8;
+}
+
+.print-preview-bar {
+  width: 100%;
+  max-width: 220mm;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff3cd;
+  border-bottom: 2px solid #f0a500;
+  margin-bottom: 12px;
+}
+
+.print-preview-warning {
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  color: #7a4800;
+  line-height: 1.8;
+  text-align: right;
+  direction: rtl;
+}
+
+.print-preview-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  direction: rtl;
+}
+
+.print-preview-wrapper .a4-page { margin: 0 auto; }
+
+.no-print { /* visible by default */ }
+
+/* ════ @page rule ════ */
+@page {
+  size: A4 portrait;
+  margin: 6mm 8mm;
+}
+
+/* ════ Print styles ════ */
+@media print {
+  .no-print { display: none !important; }
+  .controls-bar { display: none !important; }
+  .print-preview-bar { display: none !important; }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    background: #fff !important;
+    overflow: hidden !important;
+  }
+
+  .app-wrapper,
+  .print-preview-wrapper,
+  .a4-scroll-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    display: block !important;
+    width: 210mm !important;
+    overflow: visible !important;
+  }
+
+  .a4-page {
+    width: 194mm !important;
+    height: 285mm !important;
+    min-height: 285mm !important;
+    max-height: 285mm !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .clauses-box,
+  .note-sig-row,
+  .contract-table,
+  .title-row,
+  .contract-header {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Hide stamp edit handles in print */
+  .stamp-handle { display: none !important; }
+  .contract-stamp-edit { border: none !important; outline: none !important; cursor: default !important; }
+}
+
+/* ════ Mobile ════ */
+@media (max-width: 800px) {
+  .a4-scroll-wrapper {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0 4px;
+  }
+  .a4-page { transform-origin: top right; }
+}

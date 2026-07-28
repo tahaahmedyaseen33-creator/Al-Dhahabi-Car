@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+  background: #0f0f0f;
+  direction: rtl;
+}
+
+/* Override for A4 pages */
+.a4-page, .a4-page * {
+  font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Print document structure */
+.print-document {
+  display: block;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
